@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Can-Trol Environmental Systems - Leading supplier of clean rooms, environmental chambers, and stability chambers in Canada">
+    <title>Can-Trol Environmental Systems | Clean Rooms & Environmental Chambers</title>
+    <style>
+        :root {
+            --primary: #d60045;  /* Blue */
+            --secondary: #b70045; /* Red */
+            --accent: #0069b0;   /* White accent */
+            --light: #f8f9fa;
+            --dark: #333333;
+            --text-light: #ffffff;
+            --text-dark: #0069b0;
+        }
+        body {
+            font-family: 'Roboto', sans-serif;
+            line-height: 1.6;
+            color: var(--text-dark);
+            margin: 0;
+            padding: 0;
+            background-color: #ffffff;
+        }
+        header {
+            background: var(--primary);
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            z-index: 100;
+        }
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .logo {
+            font-weight: 700;
+            font-size: 1.8rem;
+            color: var(--text-light);
+        }
+        .logo span {
+            color: var(--accent);
+        }
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+        nav a {
+            color: var(--text-light);
+            text-decoration: none;
+            font-weight: 500;
+            text-transform: uppercase;
+            font-size: 0.9rem;
+            letter-spacing: 1px;
+            transition: color 0.3s ease;
+        }
+        nav a:hover {
+            color: var(--secondary);
+        }
+        .hero {
+            background: linear-gradient(rgba(0,105,176,0.8), rgba(0,105,176,0.8)), url('https://cantrolenvironmental.com/wp-content/uploads/2025/12/humidity-testing-environmental-testing-chambers-for-electronics.webp');
+            background-size: cover;
+            background-position: center;
+            color: var(--text-light);
+            padding: 8rem 0;
+            text-align: center;
+        }
+        .hero h2 {
+            font-size: 2.8rem;
+            margin-bottom: 1.5rem;
+        }
+        .hero p {
+            font-size: 1.3rem;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+        .btn {
+            display: inline-block;
+            background: var(--secondary);
+            color: var(--text-light);
+            padding: 1rem 2rem;
+            border-radius: 4px;
+            text-decoration: none;
+            font-weight: bold;
+            margin-top: 2rem;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-size: 0.9rem;
+        }
+        .btn:hover {
+            background: #9c003a;
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(183,0,69,0.3);
+        }
+        section {
+            padding: 5rem 0;
+        }
+        h2 {
+            font-size: 2.5rem;
+            margin-bottom: 2rem;
+            text-align: center;
+            position: relative;
+            color: var(--primary);
+        }
+        h2:after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background-color: var(--secondary);
+        }
+        .about-img {
+            display: block;
+            width: 100%;
+            max-width: 1000px;
+            margin: 3rem auto;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            border-radius: 8px;
+        }
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2.5rem;
+            margin-top: 4rem;
+        }
+        .service-card {
+            background: var(--light);
+            padding: 2.5rem;
+            border-radius: 8px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            transition: all 0.3s ease;
+            border-top: 5px solid var(--secondary);
+            text-align: center;
+        }
+        .service-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+        }
+        .service-card h3 {
+            color: var(--primary);
+            margin-bottom: 1.5rem;
+            font-size: 1.5rem;
+        }
+        .service-card i {
+            font-size: 3rem;
+            color: var(--secondary);
+            margin-bottom: 1.5rem;
+            display: block;
+        }
+        .about-block {
+            background: var(--light);
+            padding: 4rem;
+            border-radius: 8px;
+            margin: 3rem 0;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+        }
+        .about-block p {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            margin-bottom: 1.5rem;
+        }
+        .contact-block {
+            background: var(--light);
+            padding: 4rem;
+            border-radius: 8px;
+            margin: 3rem 0;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            text-align: center;
+        }
+        .contact-info {
+            margin: 2rem 0;
+            font-size: 1.2rem;
+        }
+        .contact-info p {
+            margin-bottom: 1rem;
+        }
+        .map {
+            height: 450px;
+            margin: 3rem 0;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        footer {
+            background: var(--primary);
+            color: var(--text-light);
+            padding: 4rem 0 2rem;
+        }
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 3rem;
+            margin-bottom: 3rem;
+        }
+        .footer-section h3 {
+            color: var(--secondary);
+            margin-bottom: 2rem;
+            font-size: 1.3rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        .footer-section p {
+            margin-bottom: 1rem;
+            opacity: 0.8;
+            line-height: 1.7;
+        }
+        .copyright {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            opacity: 0.7;
+            font-size: 0.9rem;
+        }
+        @media (max-width: 768px) {
+            .header-container {
+                flex-direction: column;
+                text-align: center;
+            }
+            nav ul {
+                margin-top: 1.5rem;
+                gap: 1rem;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            .hero {
+                padding: 5rem 0;
+            }
+            .hero h2 {
+                font-size: 2.2rem;
+            }
+            section {
+                padding: 3rem 0;
+            }
+            .about-block, .contact-block {
+                padding: 2rem;
+            }
+        }
+    </style>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+    <header>
+        <div class="container header-container">
+            <div class="logo">CAN-TROL <span>Environmental</span></div>
+            <nav>
+                <ul>
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#services">Services</a></li>
+                    <li><a href="#about">About</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <section class="hero" id="home">
+        <div class="container">
+            <h2>Environmental Control Solutions</h2>
+            <p>Specialized environmental chambers for healthcare, pharmaceutical, and research applications</p>
+            <a href="#contact" class="btn">Contact Our Experts</a>
+        </div>
+    </section>
+
+    <section id="about" class="container">
+        <h2>About Us</h2>
+        <div class="about-block">
+            <p>CAN-TROL Environmental systems is a leading supplier of controlled environmental rooms. With over 30 years of experience in the design, manufacture, installation, commission and service of specialized environmental chambers.</p>
+            <p>We service organizations in the healthcare, institutional, pharmaceutical, industrial, food sciences and research fields, including others who require effective and reliable stability chambers, environmental chambers, cold rooms and more.</p>
+        </div>
+<h1>Maximizing Efficiency and Safety with Professional Cool Rooms</h1>
+
+<p>For businesses that require precise temperature control, <a href="https://www.cantrolenvironmental.com/products/cold-rooms-freezers/">cool rooms</a> provide an essential solution for storing perishable goods, pharmaceuticals, and temperature-sensitive products. Cantrol Environmental specializes in designing, installing, and maintaining high-quality cool rooms tailored to meet industry standards and operational needs. This article explores the importance of cool rooms, types and applications, design considerations, maintenance tips, regulatory compliance, and why Cantrol Environmental is a trusted partner for businesses requiring reliable cold storage solutions.</p>
+        <img src="https://cantrolenvironmental.com/wp-content/uploads/2025/12/cleanroom-surfaces-release-contamination.webp" alt="Can-Trol Environmental Team" class="about-img">
+<h2>Understanding Cool Rooms</h2>
+
+<p>Cool rooms are controlled environments designed to maintain specific low temperatures for the storage of perishable or sensitive items. They are widely used in industries such as food and beverage, pharmaceuticals, biotechnology, hospitality, and research laboratories. Cool rooms help extend product shelf life, prevent spoilage, and ensure safety by regulating temperature, humidity, and air circulation. By maintaining a stable environment, cool rooms protect investments and ensure compliance with industry regulations.</p>
+
+<p>Unlike standard refrigeration units, cool rooms are larger, customizable, and can accommodate varying storage needs. They are designed with insulated walls, specialized cooling systems, and precise temperature controls to create an optimal environment for sensitive goods. Cantrol Environmental delivers tailored solutions to match specific operational requirements and space constraints, ensuring efficiency, reliability, and longevity.</p>
+
+<h2>Importance of Cool Rooms in Various Industries</h2>
+
+<p>Cool rooms are vital across multiple sectors due to their ability to provide controlled storage conditions:</p>
+
+<ul>
+<li><strong>Food and Beverage:</strong> Restaurants, supermarkets, and food processing facilities use cool rooms to store perishable products like meat, dairy, and fresh produce, preventing spoilage and maintaining quality.</li>
+<li><strong>Pharmaceuticals:</strong> Medicines, vaccines, and other temperature-sensitive products require strict cold storage to ensure efficacy and safety.</li>
+<li><strong>Hospitality:</strong> Hotels and catering services rely on cool rooms for bulk storage of ingredients and prepared food, ensuring food safety and compliance with health standards.</li>
+<li><strong>Biotechnology and Laboratories:</strong> Research labs use cool rooms to store reagents, samples, and biologically sensitive materials, maintaining their integrity for scientific work.</li>
+<li><strong>Retail and Distribution:</strong> Warehouses and distribution centers use cool rooms to manage inventory of perishable goods efficiently, reducing waste and maintaining product quality.</li>
+</ul>
+
+<h2>Types of Cool Rooms</h2>
+
+<p>Cool rooms come in different types and configurations depending on the temperature requirements and usage:</p>
+
+<ul>
+<li><strong>Chilled Cool Rooms:</strong> Maintain temperatures between 0°C to 8°C, ideal for storing fresh produce, dairy products, and beverages.</li>
+<li><strong>Freezer Cool Rooms:</strong> Operate at sub-zero temperatures, typically between -18°C and -25°C, for frozen foods, ice cream, and pharmaceuticals.</li>
+<li><strong>Walk-In Cool Rooms:</strong> Designed for easy access, allowing staff to walk in and retrieve products efficiently. These are common in restaurants, supermarkets, and laboratories.</li>
+<li><strong>Modular Cool Rooms:</strong> Customizable and expandable, suitable for businesses with changing storage needs or limited space.</li>
+<li><strong>Blast Freezers:</strong> Rapidly reduce the temperature of products, preserving freshness, taste, and nutritional value, commonly used in food processing industries.</li>
+</ul>
+
+<h2>Design Considerations for Cool Rooms</h2>
+
+<p>Designing a cool room requires careful planning to ensure efficiency, energy savings, and safety. Key considerations include:</p>
+
+<ul>
+<li><strong>Insulation:</strong> High-quality insulated panels minimize heat transfer and maintain consistent temperatures.</li>
+<li><strong>Cooling Systems:</strong> Advanced refrigeration units and compressors ensure rapid and precise temperature control.</li>
+<li><strong>Air Circulation:</strong> Proper airflow prevents hotspots and maintains uniform temperature throughout the room.</li>
+<li><strong>Lighting:</strong> Energy-efficient lighting improves visibility without generating excess heat.</li>
+<li><strong>Accessibility:</strong> Layout should allow easy access to stored products and accommodate movement of staff and equipment.</li>
+<li><strong>Size and Capacity:</strong> Planning based on current and future storage needs ensures efficient utilization of space and resources.</li>
+</ul>
+
+<p>Cantrol Environmental incorporates these elements into every cool room design, tailoring solutions for optimal performance and long-term reliability.</p>
+
+<h2>Maintenance and Best Practices</h2>
+
+<p>Proper maintenance is essential to ensure cool rooms operate efficiently and safely. Recommended practices include:</p>
+
+<ul>
+<li><strong>Regular Cleaning:</strong> Clean interiors and shelving to prevent contamination and maintain hygiene standards.</li>
+<li><strong>Temperature Monitoring:</strong> Continuous monitoring ensures that temperature and humidity levels remain within the desired range.</li>
+<li><strong>Equipment Servicing:</strong> Regular inspections and servicing of compressors, refrigeration units, and fans prevent breakdowns and extend the lifespan of the cool room.</li>
+<li><strong>Proper Loading:</strong> Avoid overloading shelves or blocking airflow vents to maintain consistent temperature distribution.</li>
+<li><strong>Staff Training:</strong> Educate personnel on best practices for storing, handling, and retrieving products safely and efficiently.</li>
+</ul>
+
+<h2>Regulatory Compliance</h2>
+
+<p>Many industries have strict guidelines and regulations governing the storage of temperature-sensitive products. Food, pharmaceutical, and biotechnology sectors must comply with standards such as HACCP, FDA, and Good Manufacturing Practices (GMP). Cantrol Environmental ensures that every cool room design and installation meets relevant regulatory requirements, providing businesses with audit-ready facilities that guarantee safety, compliance, and peace of mind.</p>
+
+<h2>Why Choose Cantrol Environmental for Cool Rooms</h2>
+
+<p>Cantrol Environmental is a trusted provider of high-quality cool rooms, offering expertise in design, installation, and maintenance. Their team works closely with clients to understand operational needs, storage requirements, and space limitations. By combining advanced technology, industry knowledge, and professional service, Cantrol Environmental delivers cool rooms that maximize efficiency, maintain product integrity, and reduce operational costs. Whether you require a chilled storage solution for fresh produce or a freezer room for pharmaceuticals, their custom solutions ensure reliable performance and compliance with industry standards.</p>
+
+<h2>Conclusion</h2>
+
+<p>Cool rooms are essential for businesses that rely on precise temperature control to store perishable or sensitive products. Properly designed and maintained cool rooms enhance operational efficiency, maintain product quality, and ensure compliance with industry regulations. Cantrol Environmental provides professional cool room solutions tailored to meet the unique needs of each business, delivering reliable, energy-efficient, and safe cold storage environments. Investing in a quality cool room is an investment in product integrity, operational efficiency, and long-term success.</p>
+    </section>
+
+    <section id="services" class="container">
+        <h2>Our Services</h2>
+        <div class="services-grid">
+            <div class="service-card">
+                <i class="fas fa-snowflake"></i>
+                <h3>Clean Rooms</h3>
+                <p>Controlled environments for sensitive manufacturing and research applications.</p>
+            </div>
+            <div class="service-card">
+                <i class="fas fa-temperature-low"></i>
+                <h3>Cool Rooms</h3>
+                <p>Precision temperature-controlled environments for various industries.</p>
+            </div>
+            <div class="service-card">
+                <i class="fas fa-flask"></i>
+                <h3>Environmental Chambers</h3>
+                <p>Custom chambers for precise environmental condition testing.</p>
+            </div>
+            <div class="service-card">
+                <i class="fas fa-clipboard-check"></i>
+                <h3>Stability Chambers</h3>
+                <p>Chambers designed for pharmaceutical stability testing.</p>
+            </div>
+            <div class="service-card">
+                <i class="fas fa-icicles"></i>
+                <h3>Walk-in Freezers</h3>
+                <p>Large-scale freezer solutions for industrial applications.</p>
+            </div>
+            <div class="service-card">
+                <i class="fas fa-map-marker-alt"></i>
+                <h3>Canada Clean Room</h3>
+                <p>Nationwide solutions for clean room requirements.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact" class="container">
+        <h2>Contact Us</h2>
+        <div class="contact-block">
+            <p style="text-align: center; max-width: 700px; margin: 0 auto 2rem; font-size: 1.2rem;">
+                Contact our team of experts for your environmental control needs
+            </p>
+            <div class="contact-info">
+                <p><strong>Phone:</strong> 905-415-8141</p>
+                <p><strong>Address:</strong> 391 Steelcase Rd W, #22 Markham, ON, L3R 3V9 Canada</p>
+            </div>
+            <div style="text-align: center; margin-top: 2rem;">
+                <a href="tel:9054158141" class="btn">Call Now</a>
+            </div>
+        </div>
+        <div class="map">
+            <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2878.524719766091!2d-79.3600225!3d43.824217!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x89d4d3667af10b19%3A0xbc05092b6cbe964!2sCan-Trol%20Environmental%20Systems%20Ltd.!5e0!3m2!1sen!2s!4v1749913590250!5m2!1sen!2s" width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>About Can-Trol</h3>
+                    <p>Leading supplier of controlled environmental rooms with over 30 years of experience in design, manufacture, and service.</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Our Services</h3>
+                    <p>Clean Rooms</p>
+                    <p>Cool Rooms</p>
+                    <p>Environmental Chambers</p>
+                    <p>Stability Chambers</p>
+                    <p>Walk-in Freezers</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Contact Info</h3>
+                    <p>391 Steelcase Rd W, #22</p>
+                    <p>Markham, ON, L3R 3V9</p>
+                    <p>Canada</p>
+                    <p>905-415-8141</p>
+                </div>
+            </div>
+            <div class="copyright">
+                &copy; 2023 Can-Trol Environmental Systems Ltd. All rights reserved.
+            </div>
+        </div>
+    </footer>
+</body>
+</html>
